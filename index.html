@@ -2,7 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kanban Offline — a private task board in your browser</title>
 <meta name="description" content="A free Kanban board that works offline: lists and cards, drag and drop or keyboard moves, colour labels, due dates, search, several boards and a JSON backup. No sign-up.">
-<link rel="stylesheet" href="styles.css"></head>
+<link rel="stylesheet" href="styles.css">  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0A1A2F">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itsmefaijas.github.io/kanban-offline/">
+  <meta property="og:title" content="Kanban Offline — a private task board in your browser">
+  <meta property="og:description" content="A free Kanban board that works offline: lists and cards, drag and drop or keyboard moves, colour labels, due dates, search, several boards and a JSON backup. No sign-up.">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://itsmefaijas.github.io/kanban-offline/">
+</head>
 <body>
 <header class="top"><h1>Kanban Offline</h1><p>Your tasks, in lists, on your own device</p></header>
 <main>
@@ -25,6 +34,6 @@
   <div class="row"><label class="field">Label<select id="eLabel"></select></label><label class="field">Due date<input id="eDue" type="date"></label></div>
   <div class="row"><button class="primary" type="submit">Save</button><button type="button" id="eCancel">Cancel</button><button type="button" id="eDel">Delete card</button></div>
 </form></div>
-<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/kanban-offline">Source on GitHub</a> · MIT · Boards are saved in this browser only.</footer>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/kanban-offline">Source on GitHub</a> · MIT · Boards are saved in this browser only. · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="board.js"></script><script src="app.js"></script>
 </body></html>
