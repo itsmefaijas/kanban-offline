@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanban Offline — a private task board in your browser</title>
+<meta name="description" content="A free Kanban board that works offline: lists and cards, drag and drop or keyboard moves, colour labels, due dates, search, several boards and a JSON backup. No sign-up.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Kanban Offline</h1><p>Your tasks, in lists, on your own device</p></header>
+<main>
+<section class="card">
+  <div class="row">
+    <label class="field">Board<select id="boards"></select></label>
+    <button type="button" id="newBoard">New board</button><button type="button" id="renBoard">Rename</button><button type="button" id="delBoard">Delete board</button>
+    <label class="field" style="flex:1">Search<input id="q" type="search" placeholder="Filter cards"></label>
+    <button type="button" id="addCol">+ Add list</button>
+  </div>
+  <p class="note" id="stat"></p>
+  <div class="cols" id="cols"></div>
+  <p class="note">Tip: focus a card with Tab, then use Alt + ← → to move it between lists, Alt + ↑ ↓ to reorder, Enter to edit and Delete to remove.</p>
+</section>
+<section class="card"><h2>Backup</h2><div class="row"><button type="button" id="exp">Download this board</button><label class="btn">Import a board<input type="file" id="imp" accept=".json,application/json" hidden></label></div><p class="note" id="bmsg"></p></section>
+</main>
+<div id="editor" hidden><form id="ef"><h2>Edit card</h2>
+  <label class="field">Title<input id="eTitle" required maxlength="200"></label>
+  <label class="field">Notes<textarea id="eDesc" rows="4" maxlength="2000"></textarea></label>
+  <div class="row"><label class="field">Label<select id="eLabel"></select></label><label class="field">Due date<input id="eDue" type="date"></label></div>
+  <div class="row"><button class="primary" type="submit">Save</button><button type="button" id="eCancel">Cancel</button><button type="button" id="eDel">Delete card</button></div>
+</form></div>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/kanban-offline">Source on GitHub</a> · MIT · Boards are saved in this browser only.</footer>
+<script src="board.js"></script><script src="app.js"></script>
+</body></html>
