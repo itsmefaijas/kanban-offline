@@ -105,3 +105,11 @@ main{max-width:none}
 .addc{width:100%;margin-top:.2rem}
 #editor{position:fixed;inset:0;background:rgba(11,31,51,.5);display:flex;align-items:center;justify-content:center;padding:1rem}#editor[hidden]{display:none}
 #editor form{background:#fff;border-radius:.8rem;padding:1rem;width:min(30rem,100%);display:grid;gap:.6rem}
+
+/* v3 features */
+.small{font-size:.8rem;margin-top:-.3rem}
+.col.overl h2 span{color:var(--err)}.col .warn{color:var(--err);font-size:.8rem;margin:.2rem 0}
+.col.shut ul,.col.shut .addc,.col.shut .warn{display:none}.col.shut{min-width:auto}
+.checks{border:1px solid var(--line);border-radius:var(--r-sm);padding:.4rem .7rem;margin:.5rem 0}.checks legend{font-size:.85rem;color:var(--muted)}.checks ul{list-style:none;padding:0;margin:.2rem 0}.checks li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.15rem 0}.checks li button{padding:.1rem .45rem}
+.arch{list-style:none;padding:0}.arch li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.3rem 0;border-bottom:1px solid var(--line)}
+@media print{.top,footer,.card>.row,#qf,.small,.note,#editor,.card:not(:first-of-type),.col h2 button,.addc{display:none!important}.cols{overflow:visible;flex-wrap:wrap}.kcard{break-inside:avoid}}

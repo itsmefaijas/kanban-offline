@@ -19,20 +19,28 @@
   <div class="row">
     <label class="field">Board<select id="boards"></select></label>
     <button type="button" id="newBoard">New board</button><button type="button" id="renBoard">Rename</button><button type="button" id="delBoard">Delete board</button>
-    <label class="field" style="flex:1">Search<input id="q" type="search" placeholder="Filter cards"></label>
-    <button type="button" id="addCol">+ Add list</button>
+    <label class="field">From template<select id="tpl"><option value="">Choose…</option><option value="personal">Personal week</option><option value="sprint">Software sprint</option><option value="content">Content / reels</option><option value="orders">Shop orders</option><option value="hiring">Hiring</option></select></label>
   </div>
+  <div class="row">
+    <label class="field" style="flex:1">Search<input id="q" type="search" placeholder="Filter cards"></label>
+    <label class="field">Show<select id="flt"><option value="">All cards</option><option value="overdue">Overdue</option><option value="today">Due today</option><option value="week">Due in 7 days</option><option value="nodate">No due date</option></select></label>
+    <button type="button" id="addCol">+ Add list</button><button type="button" id="undo" disabled>↶ Undo</button>
+  </div>
+  <form id="qf" class="row"><input id="quick" style="flex:1" placeholder="Quick add to the first list, e.g. Call supplier #red @fri" aria-label="Quick add a card"><button class="primary" type="submit">Add</button></form>
+  <p class="note small">In quick add: #red #amber #green #blue #purple (or Urgent, Waiting, Easy, Idea, Personal) sets a label, and @today @tomorrow @fri @30/12 sets the due date.</p>
   <p class="note" id="stat"></p>
   <div class="cols" id="cols"></div>
   <p class="note">Tip: focus a card with Tab, then use Alt + ← → to move it between lists, Alt + ↑ ↓ to reorder, Enter to edit and Delete to remove.</p>
 </section>
-<section class="card"><h2>Backup</h2><div class="row"><button type="button" id="exp">Download this board</button><label class="btn">Import a board<input type="file" id="imp" accept=".json,application/json" hidden></label></div><p class="note" id="bmsg"></p></section>
+<section class="card"><h2>Archive</h2><p class="note" id="archNote">Archived cards from the last list are kept here.</p><ul id="arch" class="arch"></ul></section>
+<section class="card"><h2>Backup and export</h2><div class="row"><button type="button" id="md">Copy as Markdown</button><button type="button" id="csv">Download CSV</button><button type="button" id="prt">Print board</button><button type="button" id="exp">Download this board</button><label class="btn">Import a board<input type="file" id="imp" accept=".json,application/json" hidden></label></div><p class="note" id="bmsg"></p></section>
 </main>
 <div id="editor" hidden><form id="ef"><h2>Edit card</h2>
   <label class="field">Title<input id="eTitle" required maxlength="200"></label>
   <label class="field">Notes<textarea id="eDesc" rows="4" maxlength="2000"></textarea></label>
-  <div class="row"><label class="field">Label<select id="eLabel"></select></label><label class="field">Due date<input id="eDue" type="date"></label></div>
-  <div class="row"><button class="primary" type="submit">Save</button><button type="button" id="eCancel">Cancel</button><button type="button" id="eDel">Delete card</button></div>
+  <div class="row"><label class="field">Label<select id="eLabel"></select></label><label class="field">Due date<input id="eDue" type="date"></label><label class="field">List<select id="eCol"></select></label></div>
+  <fieldset class="checks"><legend>Checklist <span id="cProg"></span></legend><ul id="cList"></ul><div class="row"><input id="cNew" placeholder="Add a step" aria-label="New checklist step" style="flex:1"><button type="button" id="cAdd">Add step</button></div></fieldset>
+  <div class="row"><button class="primary" type="submit">Save</button><button type="button" id="eCancel">Cancel</button><button type="button" id="eDup">Duplicate</button><button type="button" id="eDel">Delete card</button></div>
 </form></div>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/kanban-offline">Source on GitHub</a> · MIT · Boards are saved in this browser only. · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="board.js"></script><script src="app.js"></script>
